@@ -40,6 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
     window.addEventListener('scroll', showCta, { passive: true });
+  } else if (stickyCta) {
+    // 内部ページ（FV なし）: 300px スクロール後に表示
+    window.addEventListener('scroll', () => {
+      stickyCta.classList.toggle('visible', window.scrollY > 300);
+    }, { passive: true });
   }
 
   // FAQアコーディオン（全ページ共通）
